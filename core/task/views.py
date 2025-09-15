@@ -57,5 +57,7 @@ class TaskDeleteAPIView(APIView):
 class MeAPIView(APIView):
      @swagger_auto_schema(operation_description="Data of superUser" , tags=["SuperUserData"])
      def get(self , request):
-          serializer   = UserSerializer(request.user)
+          # user  = User.objects.get(id = request.user.id)
+          user = User.objects.all()
+          serializer = UserSerializer(user , many = True)
           return Response(serializer.data)
